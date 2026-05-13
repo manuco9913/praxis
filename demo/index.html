@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עו"ד דניאל בן-דוד | משרד עורכי דין</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-mid: #1a3260;
+      --gold: #b8943f;
+      --gold-light: #d4aa55;
+      --bg: #fafaf8;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --muted: #6e7180;
+      --border: #e8e8e4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      direction: rtl;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 56px;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-cta {
+      background: var(--navy) !important;
+      color: var(--white) !important;
+      padding: 9px 20px !important;
+      border-radius: 8px !important;
+      font-weight: 500 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.15s !important;
+    }
+
+    .nav-cta:hover { background: var(--navy-mid) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+
+    .hero-left {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4vw, 3.8rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.75;
+      margin-bottom: 48px;
+      max-width: 400px;
+    }
+
+    .hero-sub strong {
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 320px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--white);
+      padding: 15px 24px;
+      border-radius: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.75);
+      padding: 15px 24px;
+      border-radius: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+    }
+
+    .btn-disabled {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .btn-tag {
+      font-size: 0.7rem;
+      font-weight: 400;
+      background: rgba(255,255,255,0.12);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat { }
+
+    .stat-n {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .stat-n span { color: var(--gold); font-size: 1.4rem; }
+
+    .stat-l {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* hero right — photo */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: #e8e2d9;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      filter: grayscale(15%);
+    }
+
+    .hero-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, transparent 60%, var(--navy) 100%);
+    }
+
+    .hero-badge-float {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .badge-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge-text span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── SECTION COMMONS ── */
+    .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    h2.title {
+      font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    h2.title-light {
+      color: var(--white);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 120px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      background: var(--white);
+    }
+
+    .about-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .creds {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cred {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text);
+    }
+
+    .cred:last-child { border-bottom: none; }
+
+    .cred-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .about-image-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+      background: #e8e2d9;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .about-image-tag {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .about-image-tag span {
+      display: block;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 120px 56px;
+      background: var(--bg);
+    }
+
+    .services-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .scard {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .scard:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+      transform: translateY(-3px);
+    }
+
+    .scard-icon {
+      width: 48px; height: 48px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+    }
+
+    .scard h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .scard p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── WHY ── */
+    .why {
+      padding: 120px 56px;
+      background: var(--navy);
+    }
+
+    .why-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .why-intro p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .why-item:last-child { border-bottom: none; }
+
+    .why-num {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      width: 28px;
+    }
+
+    .why-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 120px 56px;
+      background: var(--white);
+    }
+
+    .t-header {
+      margin-bottom: 56px;
+    }
+
+    .t-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px;
+    }
+
+    .tcard-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .tcard p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .tcard-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tcard-avatar {
+      width: 36px; height: 36px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .tcard-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .tcard-loc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 120px 56px;
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left {}
+
+    .contact-left > p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cdetail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cdetail:last-child { border-bottom: none; }
+
+    .cdetail-icon {
+      width: 42px; height: 42px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cdetail small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cdetail strong {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    /* form */
+    .cform {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+    }
+
+    .cform h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .cform-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .notice {
+      background: #fff8ec;
+      border: 1px solid #f0d89a;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      color: #8a6d1a;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .fg {
+      margin-bottom: 16px;
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .fg input,
+    .fg textarea,
+    .fg select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s;
+      direction: rtl;
+    }
+
+    .fg input:focus,
+    .fg textarea:focus,
+    .fg select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .fg textarea { height: 90px; resize: none; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+
+    .btn-submit:hover { background: var(--navy-mid); }
+
+    .wa-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 13px;
+      background: #f0faf4;
+      border: 1.5px solid #b7e4c7;
+      border-radius: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #2d7a4f;
+      cursor: default;
+      opacity: 0.45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 32px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .f-logo {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .f-logo span { color: var(--gold); }
+
+    .f-mid {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    .f-right {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ── FADE IN ── */
+    .fi {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fi.on { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px; }
+      .hero-right { height: 340px; }
+      .about, .contact { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .services { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-top { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .why { padding: 60px 24px; }
+      .why-top { grid-template-columns: 1fr; gap: 40px; }
+      .testimonials { padding: 60px 24px; }
+      .t-grid { grid-template-columns: 1fr; }
+      .cform { padding: 28px 20px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">עו"ד <span>דניאל בן-דוד</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#services">תחומי עיסוק</a></li>
+      <li><a href="#testimonials">המלצות</a></li>
+      <li><a href="#contact" class="nav-cta">ייעוץ חינם</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">משרד עורכי דין · תל אביב</div>
+      <h1>עו"ד<br /><em>דניאל</em><br />בן-דוד</h1>
+      <p class="hero-sub">
+        14 שנות ניסיון בנדל"ן, חברות וסכסוכים מסחריים.<br />
+        <strong>כל לקוח מדבר ישירות איתי — ומקבל מענה באותו יום.</strong>
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-gold">ייעוץ ראשוני ללא תשלום <span>←</span></a>
+        <a href="tel:+972528001234" class="btn-ghost">📞 052-800-1234</a>
+        <a href="#" class="btn-ghost btn-disabled">💬 וואטסאפ <span class="btn-tag">בקרוב</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">500<span>+</span></div>
+          <div class="stat-l">עסקאות נדל"ן</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">14</div>
+          <div class="stat-l">שנות ניסיון</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">3</div>
+          <div class="stat-l">שפות</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-photo" src="lawyer.png" alt="עו&quot;ד דניאל בן-דוד" />
+      <div class="hero-photo-overlay"></div>
+      <div class="hero-badge-float">
+        <div class="badge-icon">⚖️</div>
+        <div class="badge-text">
+          <strong>לשכת עורכי הדין</strong>
+          <span>רישיון מס׳ 47821</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-image-wrap fi">
+      <img src="lawyer.png" alt="דניאל בן-דוד" />
+      <div class="about-image-tag">
+        ניסיון
+        <span>14 שנה</span>
+      </div>
+    </div>
+    <div class="about-body fi">
+      <div class="label">אודות</div>
+      <h2 class="title">עורך דין שמדבר<br />ישירות אליכם</h2>
+      <p>
+        בוגר הפקולטה למשפטים באוניברסיטה העברית (2009), חבר לשכת עורכי הדין מספר 47821.
+        אני עוסק בדיני נדל"ן, חברות וסכסוכים מסחריים — ומתמחה בלהפוך הליכים מורכבים לפשוטים ומובנים ללקוחותיי.
+      </p>
+      <p>
+        עובד עם יחידים ועסקים קטנים באזור תל אביב והמרכז, ופועל על פני כל הארץ.
+        כל לקוח מקבל ממני תשומת לב אישית — אני עונה על הודעות באותו יום.
+      </p>
+      <div class="creds">
+        <div class="cred"><div class="cred-dot"></div>האוניברסיטה העברית בירושלים, LLB, 2009</div>
+        <div class="cred"><div class="cred-dot"></div>לשכת עורכי הדין, רישיון מספר 47821</div>
+        <div class="cred"><div class="cred-dot"></div>נכלל במדריך עורכי הדין של TheMarker, 2022</div>
+        <div class="cred"><div class="cred-dot"></div>עברית · English · Русский</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-top">
+      <div>
+        <div class="label">תחומי עיסוק</div>
+        <h2 class="title">במה אני יכול<br />לעזור לכם</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="scard fi">
+        <div class="scard-icon">🏠</div>
+        <h3>דיני נדל"ן</h3>
+        <p>ליווי עסקאות רכישה ומכירה, בדיקות נאותות, עריכת חוזים, רישום בטאבו והתמודדות עם סכסוכים הנוגעים לנכסים — מגידול פרטי ועד נכסים מסחריים.</p>
+      </div>
+      <div class="scard fi">
+        <div class="scard-icon">🏢</div>
+        <h3>דיני חברות</h3>
+        <p>הקמת חברות ושותפויות, הסכמי מייסדים, ייעוץ שוטף לעסקים, חוזי התקשרות עם ספקים ולקוחות, הגנה על האינטרסים שלכם בכל שלב.</p>
+      </div>
+      <div class="scard fi">
+        <div class="scard-icon">⚖️</div>
+        <h3>סכסוכים מסחריים</h3>
+        <p>ייצוג בסכסוכים בין עסקים, הפרות חוזה, תביעות כספיות, גישור ובוררות — מחוץ לכותלי בית המשפט כשאפשר, ובתוכם כשצריך.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="why-top">
+      <div class="why-intro fi">
+        <div class="label">למה לבחור בי</div>
+        <h2 class="title title-light">מה שמבדיל<br />אותי</h2>
+        <p>לא כל עורכי הדין שווים. אלה הדברים שהלקוחות שלי אומרים שחשובים להם באמת.</p>
+      </div>
+      <div class="why-list fi">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h3>מדברים ישירות איתי</h3>
+            <p>לא עם עורך דין זוטר, לא עם מזכירה. כל שיחה ומסמך עוברים דרכי.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h3>תשובה באותו יום</h3>
+            <p>בנדל"ן ובעסקים הזמן הוא כסף. הודעה שנשלחת אליי — מקבלת מענה.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h3>שפה שמבינים</h3>
+            <p>מסביר הכל בעברית פשוטה — בלי ז׳רגון משפטי שמבלבל.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <h3>ניסיון בשטח</h3>
+            <p>500+ עסקאות נדל"ן מאפשרות לי לזהות בעיות לפני שהן הופכות לסכסוכים.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="t-header fi">
+      <div class="label">מה אומרים לקוחות</div>
+      <h2 class="title">המלצות</h2>
+    </div>
+    <div class="t-grid">
+      <div class="tcard fi">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"דניאל טיפל ברכישת הדירה שלנו בצורה מושלמת. הוא זיהה סעיף בחוזה שחסך לנו 40,000 ₪ — ולא היינו מבינים זאת בעצמנו לעולם."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">ר</div>
+          <div>
+            <div class="tcard-name">רוני ושירה מ.</div>
+            <div class="tcard-loc">תל אביב</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard fi">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"מהיר, ברור ותמיד זמין. בדיוק מה שאתה רוצה מעורך דין. ממליץ בחום לכל מי שצריך ייעוץ עסקי."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">י</div>
+          <div>
+            <div class="tcard-name">יוסי ק.</div>
+            <div class="tcard-loc">הרצליה</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-left fi">
+      <div class="label">יצירת קשר</div>
+      <h2 class="title">ייעוץ ראשוני<br />ללא תשלום</h2>
+      <p>30 דקות בטלפון, ללא התחייבות. ספרו לי על הסיטואציה שלכם ואני אגיד לכם בדיוק איפה אתם עומדים.</p>
+      <div class="contact-details">
+        <div class="cdetail">
+          <div class="cdetail-icon">📞</div>
+          <div><small>טלפון</small><strong>052-800-1234</strong></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdetail-icon">✉️</div>
+          <div><small>אימייל</small><strong>daniel@bendavidlaw.co.il</strong></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdetail-icon">📍</div>
+          <div><small>מיקום</small><strong>רחוב רוטשילד, תל אביב</strong></div>
+        </div>
+        <div class="cdetail">
+          <div class="cdetail-icon">🕐</div>
+          <div><small>שעות פעילות</small><strong>ראשון–חמישי, 09:00–18:00</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="cform fi">
+      <h3>השאירו פרטים</h3>
+      <div class="cform-sub">ואחזור אליכם תוך יום עסקים</div>
+      <div class="notice">⚙️ הטופס יחובר לאימייל — שילוב בקרוב</div>
+      <div class="fg">
+        <label>שם מלא</label>
+        <input type="text" placeholder="ישראל ישראלי" />
+      </div>
+      <div class="fg">
+        <label>טלפון</label>
+        <input type="tel" placeholder="050-000-0000" />
+      </div>
+      <div class="fg">
+        <label>נושא הפנייה</label>
+        <select>
+          <option>רכישת / מכירת נכס</option>
+          <option>הסכם עסקי</option>
+          <option>סכסוך מסחרי</option>
+          <option>אחר</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>פרטים קצרים (אופציונלי)</label>
+        <textarea placeholder="ספרו לי בקצרה על הסיטואציה..."></textarea>
+      </div>
+      <button class="btn-submit">שלח פנייה ←</button>
+      <div class="wa-btn">💬 שליחת הודעת וואטסאפ — בקרוב</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-logo">עו"ד <span>דניאל בן-דוד</span></div>
+    <div class="f-mid">לשכת עורכי הדין · רישיון מס׳ 47821 · רחוב רוטשילד, תל אביב</div>
+    <div class="f-right">© 2026</div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

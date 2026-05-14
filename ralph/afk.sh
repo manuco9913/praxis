@@ -34,12 +34,12 @@ for ((i=1; i<=$1; i++)); do
   issues=$(gh issue list --state open --json number,title,body,comments)
   prompt=$(cat ralph/prompt.md)
 
-  claude \
+  printf 'Previous commits:\n%s\n\nOpen issues:\n%s\n\n%s' "$commits" "$issues" "$prompt" \
+  | claude \
     --verbose \
     --print \
     --output-format stream-json \
     --dangerously-skip-permissions \
-    "Previous commits: $commits $issues $prompt" \
   | grep --line-buffered '^{' \
   | tee "$tmpfile" \
   | node -e "$stream_text_node"
